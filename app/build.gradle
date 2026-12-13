@@ -1,0 +1,44 @@
+plugins {
+    id 'com.android.application'
+}
+android {
+    namespace 'ru.moismeny'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'ru.moismeny'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    buildTypes {
+        debug { enableUnitTestCoverage true }
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.json:json:20240303'
+}
+
+// Optional JVM activity tests: keep emulator libraries out of the application.
+if (project.hasProperty('uiChecks')) {
+    android {
+        sourceSets.test.java.srcDir 'src/uiTest/java'
+        testOptions.unitTests.includeAndroidResources = true
+        testOptions.unitTests.all {
+            systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+            if (project.hasProperty('roboDir')) {
+                systemProperty 'robolectric.dependency.dir', project.property('roboDir')
+            }
+        }
+    }
+    dependencies {
+        testImplementation 'org.robolectric:robolectric:4.14.1'
+    }
+}
