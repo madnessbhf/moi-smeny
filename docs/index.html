@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f2">
+<title>Мои смены · Веб-демо</title>
+<style>
+:root{color-scheme:light;--ink:#162f30;--muted:#4d6666;--surface:#f4f6f2;--primary:#086559;--deep:#084c42;--mint:#d1f2e2;--line:#dde6e0;--accent:#e8f28a;--danger:#a43331}
+*{box-sizing:border-box}body{margin:0;background:var(--surface);color:var(--ink);font:1rem/1.45 system-ui,-apple-system,sans-serif}button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:46px;border:none;border-radius:14px;font-weight:700;background:#fff}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #188b7c;outline-offset:3px}button:disabled{opacity:.45;cursor:default}[hidden]{display:none!important}
+.shell{max-width:620px;margin:auto;min-height:100vh;min-height:100dvh;padding:max(8px,env(safe-area-inset-top)) 18px max(27px,env(safe-area-inset-bottom))}header{display:flex;align-items:center;gap:10px;min-height:65px;position:relative}header h1{margin:0 auto 0 0;font-size:1.43rem;line-height:1.12}header button{color:var(--primary);padding:0 15px}.tag{font-size:.85rem;color:var(--muted);display:block;margin-top:5px;font-weight:600}.nav{position:absolute;z-index:2;right:0;top:100%;background:#fff;box-shadow:0 10px 35px #153a3129;border-radius:14px;padding:5px;min-width:180px}.nav button{display:block;width:100%;text-align:left}.month{display:flex;align-items:center;gap:10px;margin:12px 0}.month strong{text-align:center;flex:1;font-size:1.13rem}.arrow{display:grid;place-items:center;width:46px;padding:0!important}.arrow svg{width:20px;height:20px}.card{border-radius:22px;background:#fff;padding:18px;margin-top:10px}.hero{background:var(--deep);color:#fff;margin-top:15px;padding:20px}.hero .kicker{font-size:.83rem;letter-spacing:.07em;font-weight:750;color:var(--mint)}.grand{font-size:2.1rem;font-weight:780;margin:3px 0;display:block;line-height:1.2}.sub{font-size:.95rem;color:var(--muted)}.hero .sub{color:var(--mint)}.primary,.cta{width:100%;padding:10px 14px}.cta{background:var(--accent);color:var(--ink);margin-top:17px}.primary{background:var(--primary);color:#fff;margin-top:13px}.danger{display:block;background:#fbecea;color:var(--danger);width:100%;margin-top:10px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.shift{width:100%;text-align:left;font-weight:400}.shift .hours{color:var(--primary);font-weight:750;white-space:nowrap}.shift span.sub{display:block;margin-top:4px}.section-title{font-size:1.31rem;margin:23px 0 8px}.screen-title{font-size:1.56rem;margin:16px 0 8px}.labels{display:grid;grid-template-columns:1fr 1fr;gap:12px}.labels label{min-width:0}.field{display:block;color:var(--muted);font-size:.94rem;font-weight:690;margin-bottom:10px}input{appearance:none;-webkit-appearance:none;display:block;min-height:48px;width:100%;min-width:0;border:1px solid var(--line);border-radius:13px;padding:10px;background:var(--surface);color:var(--ink);font-size:1rem;margin-top:4px}input[type=date],input[type=time]{text-align:left}input::-webkit-date-and-time-value{text-align:left}fieldset{border:0;margin:0;padding:0;min-width:0}.estimate{background:var(--mint);margin-top:9px;border-radius:14px;padding:11px 12px;font-weight:730}.error{color:var(--danger);margin:7px 0 0;font-size:.94rem}.hint,.footer{color:var(--muted);font-size:.9rem}.footer{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:20px 4px 0}.footer button{background:transparent;border-radius:5px;min-height:auto;white-space:nowrap;color:var(--primary);padding:0;text-decoration:underline;text-underline-offset:2px}.icon{color:var(--primary);width:30px;height:30px}.text-card h3{margin:0 0 4px;font-size:1.04rem}.text-card p{margin:0}.flow+ .flow{margin-top:15px}.footlink{color:var(--primary);text-underline-offset:2px}.modal-actions{display:flex;justify-content:flex-end;gap:8px}.modal-actions button{padding:0 13px;background:var(--surface)}.modal-actions #confirm-delete{background:var(--danger);color:#fff}dialog{width:min(92vw,420px);border:0;border-radius:20px;color:var(--ink);padding:20px}dialog::backdrop{background:#162f3080}dialog h2{margin:0;font-size:1.3rem}#notice{margin:0 0 5px}.small-title{margin-bottom:4px}
+@media(min-width:720px){.shell{margin:22px auto;min-height:calc(100vh - 44px);border:1px solid var(--line);border-radius:30px;padding-left:24px;padding-right:24px}body{background:#eaf0e9}.shell{background:var(--surface)}}
+@media(max-width:365px){.shell{padding-left:13px;padding-right:13px}.card{padding:15px}.labels{gap:8px}input{padding-inline:7px}.footer{display:block}.footer button{display:block;margin-top:6px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <button type="button" id="back" class="arrow" aria-label="Назад к журналу" hidden><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+  <h1>Мои смены<span class="tag">Веб-демо для телефона</span></h1>
+  <button type="button" id="menu" aria-controls="navigation" aria-expanded="false">Меню</button>
+  <nav id="navigation" class="nav" aria-label="Разделы" hidden><button data-go="journal">Журнал</button><button data-go="editor">Добавить смену</button><button data-go="help">Справка</button><button data-go="about">О программе</button></nav>
+</header>
+<p id="notice" class="error" role="status" hidden></p>
+<main>
+  <section id="journal" aria-label="Журнал смен">
+    <div class="month">
+      <button type="button" class="arrow" id="prev" aria-label="Предыдущий месяц"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button>
+      <strong id="month-name"></strong>
+      <button type="button" class="arrow" id="next" aria-label="Следующий месяц"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+    </div>
+    <div class="card hero"><div class="kicker">РАБОЧЕЕ ВРЕМЯ</div><output id="grand" class="grand" aria-live="polite"></output><div id="stats" class="sub"></div><button class="cta" type="button" id="add">+ Добавить смену</button></div>
+    <h2 class="section-title">Журнал</h2>
+    <div id="shifts"></div>
+    <div class="footer"><span>Записи остаются в этом браузере.</span><button type="button" id="sample">Добавить примеры</button></div>
+  </section>
+  <section id="editor" hidden>
+    <h2 id="editor-title" class="screen-title"></h2>
+    <form id="shift-form" class="card" novalidate>
+      <fieldset>
+        <label class="field">Дата начала<input id="date" type="date" min="1900-01-01" max="2100-12-31" required></label>
+        <div class="labels">
+          <label class="field">Начало<input id="start" type="time" required></label>
+          <label class="field">Окончание<input id="end" type="time" required></label>
+        </div>
+        <label class="field">Перерыв, минут<input id="rest" type="number" min="0" max="1438" step="1" inputmode="numeric" required></label>
+      </fieldset>
+      <div class="estimate" id="estimate" aria-live="polite"></div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <button class="primary" type="submit">Сохранить</button>
+      <button class="danger" id="remove" type="button" hidden>Удалить смену</button>
+    </form>
+  </section>
+  <section id="help" hidden>
+    <h2 class="screen-title">Как вести журнал</h2>
+    <div class="card text-card">
+      <div class="flow"><h3>Добавление</h3><p>Укажите дату, время прихода и ухода и длительность перерыва. Если перерыва не было, введите 0.</p></div>
+      <div class="flow"><h3>Ночные смены</h3><p>Если окончание раньше начала, оно относится к следующему дню. Смена с 22:00 до 06:00 и перерывом 30 минут даст 7 ч 30 мин. Вся смена учитывается в месяце начала.</p></div>
+      <div class="flow"><h3>Изменение и удаление</h3><p>Выберите месяц и нажмите на запись. Две смены не могут пересекаться, но могут идти одна за другой.</p></div>
+      <div class="flow"><h3>Хранение</h3><p>Данные веб-демо остаются в браузере. При очистке данных сайта записи пропадут.</p></div>
+    </div>
+  </section>
+  <section id="about" hidden>
+    <h2 class="screen-title">О программе</h2>
+    <div class="card text-card">
+      <h3>Мои смены</h3>
+      <p>Личный журнал рабочего времени для продавца: смены, перерывы и итог за месяц.</p>
+      <p class="hint" style="margin-top:10px">Это интерактивное веб-демо. Оно воспроизводит работу основных экранов; Android APK здесь не запускается.</p>
+      <p style="margin-top:13px"><a class="footlink" href="https://github.com/madnessbhf/moi-smeny">Исходники Android-приложения</a></p>
+    </div>
+  </section>
+</main>
+</div>
+<dialog id="delete-dialog" aria-labelledby="delete-title"><h2 id="delete-title">Удалить смену?</h2><p id="delete-description"></p><form method="dialog" class="modal-actions"><button type="submit" value="cancel" autofocus>Отмена</button><button type="submit" value="delete" id="confirm-delete">Удалить</button></form></dialog>
+<script>
+'use strict';
+const MIN_YEAR=1900, MAX_YEAR=2100;
+const pad = n => String(n).padStart(2,'0');
+const dated = (y,m,d) => `${y}-${pad(m)}-${pad(d)}`;
+const period = (y,m) => `${y}-${pad(m)}`;
+function minute(value){
+  if(!/^\d{2}:\d{2}$/.test(value)) return NaN;
+  const [h,m]=value.split(':').map(Number);return h<24 && m<60 ? h*60+m : NaN;
+}
+function interval(shift){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(shift.date)) return {error:'Укажите дату начала смены.'};
+  const [y,m,d]=shift.date.split('-').map(Number), utc=new Date(Date.UTC(y,m-1,d));
+  if(y<MIN_YEAR || y>MAX_YEAR || utc.getUTCFullYear()!==y || utc.getUTCMonth()!==m-1 || utc.getUTCDate()!==d) return {error:'Выберите дату с 1900 по 2100 год.'};
+  const start=minute(shift.start), end=minute(shift.end);
+  if(!Number.isInteger(start)||!Number.isInteger(end)) return {error:'Укажите время начала и окончания.'};
+  if(start===end) return {error:'Начало и окончание смены должны отличаться.'};
+  if(!/^\d+$/.test(String(shift.rest))) return {error:'Укажите перерыв целым числом минут, не меньше нуля.'};
+  const rest=Number(shift.rest), overnight=end<start, length=end-start+(overnight?1440:0);
+  if(!Number.isSafeInteger(rest)||rest>=length) return {error:'Перерыв должен быть короче смены.'};
+  const base=utc.getTime()/60000;
+  return {start:base+start,end:base+start+length,minutes:length-rest,rest,overnight};
+}
+function conflict(range, shifts, omit){
+  return shifts.some(s=>{if(s.id===omit)return false;const i=interval(s);return !i.error&&range.start<i.end&&i.start<range.end});
+}
+function totalFor(shifts,key){
+  return shifts.filter(s=>s.date.slice(0,7)===key).reduce((a,s)=>{const i=interval(s);return i.error?a:{minutes:a.minutes+i.minutes,rest:a.rest+i.rest,count:a.count+1}}, {minutes:0,rest:0,count:0});
+}
+function duration(n){return `${Math.floor(n/60)} ч ${pad(n%60)} мин`}
+if(typeof module!=='undefined' && module.exports) module.exports={minute,interval,conflict,totalFor,duration};
+else {
+const $=id=>document.getElementById(id), key='moi-smeny-web-v1', today=new Date(), current=period(today.getFullYear(),today.getMonth()+1);
+let year=today.getFullYear(), month=today.getMonth()+1, shifts=[], editing=null, saveEnabled=true;
+const monthFormat=new Intl.DateTimeFormat('ru-RU',{month:'long',year:'numeric',timeZone:'UTC'}), dateFormat=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',weekday:'short',timeZone:'UTC'});
+const setNotice=(txt)=>{$('notice').textContent=txt;$('notice').hidden=!txt};
+try{const loaded=localStorage.getItem(key);if(loaded){const value=JSON.parse(loaded);if(!Array.isArray(value)||value.some(s=>!s||typeof s.id!=='string'||interval(s).error))throw Error();shifts=value;}}catch{saveEnabled=false;setNotice('Не удалось открыть хранилище браузера. Изменения будут доступны только до закрытия страницы.')}
+function persist(newShifts){
+  shifts=newShifts;
+  if(saveEnabled){try{localStorage.setItem(key,JSON.stringify(shifts));}catch{saveEnabled=false;setNotice('Браузер не сохранил изменения. Они доступны только до закрытия страницы.');}}
+}
+const monthKey=()=>period(year,month);
+const newId=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,11);
+function menu(open){$('menu').setAttribute('aria-expanded',String(open));$('navigation').hidden=!open;}
+function go(screen){
+  ['journal','editor','help','about'].forEach(i=>$(i).hidden=i!==screen);
+  $('back').hidden=screen==='journal';menu(false);if(screen==='journal')render();window.scrollTo(0,0);
+}
+function render(){
+  const now=monthKey(), title=monthFormat.format(new Date(Date.UTC(year,month-1,1)));
+  $('month-name').textContent=title[0].toLocaleUpperCase('ru-RU')+title.slice(1).replace(/ г\.$/,'');
+  $('prev').disabled=year===MIN_YEAR&&month===1;
+  $('next').disabled=year===MAX_YEAR&&month===12;
+  const totals=totalFor(shifts,now);
+  $('grand').textContent=duration(totals.minutes);
+  $('stats').textContent='Смен: '+totals.count+'  •  Перерывы: '+duration(totals.rest);
+  $('sample').hidden=totals.count>0;
+  const target=$('shifts');target.textContent='';
+  const rows=shifts.filter(s=>s.date.slice(0,7)===now).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+  if(!rows.length){const n=document.createElement('div');n.className='card sub';n.textContent='В этом месяце смен пока нет. Добавьте первую или выберите другой месяц.';target.append(n);return;}
+  for(const s of rows){
+    const n=document.createElement('button');n.type='button';n.className='card shift';n.dataset.id=s.id;
+    const h=document.createElement('span'), d=document.createElement('strong'), q=document.createElement('span'), meta=document.createElement('span');
+    h.className='row';q.className='hours';meta.className='sub';
+    const i=interval(s);d.textContent=dateFormat.format(new Date(s.date+'T00:00:00Z'));q.textContent=duration(i.minutes);
+    meta.textContent=s.start+' – '+s.end+(i.overnight?' (+1)':'')+'  •  Перерыв '+i.rest+' мин';
+    h.append(d,q);n.append(h,meta);target.append(n);
+  }
+}
+function move(offset){
+  if(offset<0&&year===MIN_YEAR&&month===1||offset>0&&year===MAX_YEAR&&month===12)return;
+  month+=offset;
+  if(month<1){year--;month=12;}if(month>12){year++;month=1;}render();
+}
+function editor(id){
+  editing=id||null;
+  const s=editing?shifts.find(s=>s.id===editing):null;
+  if(editing&&!s){go('journal');return;}
+  $('editor-title').textContent=s?'Изменить смену':'Новая смена';
+  $('date').value=s?s.date:(monthKey()===current?dated(year,month,today.getDate()):dated(year,month,1));
+  $('start').value=s?s.start:'09:00';$('end').value=s?s.end:'18:00';$('rest').value=s?s.rest:60;
+  $('remove').hidden=!s;formError('');preview();go('editor');
+}
+const readForm=()=>({id:editing||newId(),date:$('date').value,start:$('start').value,end:$('end').value,rest:$('rest').value});
+function preview(){const i=interval(readForm());$('estimate').textContent=i.error?'К учёту пока не рассчитано':'К учёту: '+duration(i.minutes)+(i.overnight?' · ночная смена':'');}
+function formError(text){$('form-error').textContent=text;$('form-error').hidden=!text;}
+$('shift-form').addEventListener('input',()=>{formError('');preview()});
+$('shift-form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const row=readForm(), i=interval(row);
+  if(i.error){formError(i.error);return;}
+  if(conflict(i,shifts,editing)){formError('Это время уже занято другой сменой.');return;}
+  row.rest=i.rest;
+  persist(shifts.filter(s=>s.id!==editing).concat(row));
+  [year,month]=row.date.split('-').map(Number);go('journal');
+});
+$('remove').addEventListener('click',()=>{
+  const s=shifts.find(s=>s.id===editing);if(!s)return;
+  $('delete-description').textContent='Смена за '+dateFormat.format(new Date(s.date+'T00:00:00Z'))+' с '+s.start+' до '+s.end+'. Отменить это действие нельзя.';
+  const dlg=$('delete-dialog');
+  if(typeof dlg.showModal==='function'){dlg.returnValue='cancel';dlg.showModal();}
+  else if(window.confirm($('delete-description').textContent)){persist(shifts.filter(s=>s.id!==editing));go('journal');}
+});
+$('delete-dialog').addEventListener('close',()=>{if($('delete-dialog').returnValue==='delete'){persist(shifts.filter(s=>s.id!==editing));go('journal');}});
+$('menu').addEventListener('click',()=>menu($('navigation').hidden));
+$('navigation').addEventListener('click',e=>{const dest=e.target.closest('button[data-go]');if(dest)dest.dataset.go==='editor'?editor():go(dest.dataset.go);});
+document.addEventListener('click',e=>{if(!e.target.closest('header'))menu(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('navigation').hidden){menu(false);$('menu').focus();}});
+$('back').addEventListener('click',()=>go('journal'));
+$('prev').addEventListener('click',()=>move(-1));$('next').addEventListener('click',()=>move(1));
+$('add').addEventListener('click',()=>editor());
+$('shifts').addEventListener('click',e=>{const b=e.target.closest('button[data-id]');if(b)editor(b.dataset.id);});
+$('sample').addEventListener('click',()=>{
+  const rows=[{id:newId(),date:dated(year,month,3),start:'09:00',end:'18:00',rest:60},{id:newId(),date:dated(year,month,6),start:'22:00',end:'06:00',rest:30}];
+  const updated=shifts.slice();for(const s of rows)if(!conflict(interval(s),updated,null))updated.push(s);persist(updated);render();
+});
+render();
+}
+</script>
+</body>
+</html>
